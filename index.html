@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>F1 Street Circuit Designer</title>
+    <link rel="preconnect" href="https://unpkg.com">
+    <link rel="preconnect" href="https://tile.openstreetmap.org">
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      crossorigin=""
+    >
+    <link rel="stylesheet" href="assets/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="control-panel" aria-label="Circuit controls">
+        <div class="brand-block">
+          <span class="eyebrow">Formula 1 Street Circuit Designer</span>
+          <h1>Shape a mock grand prix around real streets.</h1>
+        </div>
+
+        <form id="circuitForm" class="circuit-form">
+          <label for="locationInput">
+            Location
+            <input
+              id="locationInput"
+              name="location"
+              type="text"
+              autocomplete="street-address"
+              placeholder="Monaco, Singapore, Las Vegas..."
+              value="Austin, Texas"
+              required
+            >
+          </label>
+
+          <label for="radiusInput">
+            Radius
+            <span class="input-with-unit">
+              <input
+                id="radiusInput"
+                name="radius"
+                type="number"
+                min="0.4"
+                max="6"
+                step="0.1"
+                value="1.8"
+                required
+              >
+              <span>km</span>
+            </span>
+          </label>
+
+          <button class="primary-action" type="submit">
+            <span class="button-icon" aria-hidden="true">↻</span>
+            Generate Circuit
+          </button>
+        </form>
+
+        <div class="telemetry-grid" aria-label="Circuit telemetry">
+          <div>
+            <span>Length</span>
+            <strong id="trackLength">--</strong>
+          </div>
+          <div>
+            <span>Corners</span>
+            <strong id="cornerCount">--</strong>
+          </div>
+          <div>
+            <span>Radius</span>
+            <strong id="radiusReadout">--</strong>
+          </div>
+          <div>
+            <span>Style</span>
+            <strong id="layoutStyle">Street</strong>
+          </div>
+        </div>
+
+        <p id="statusText" class="status-text" role="status">
+          Enter a location and radius to draw a street circuit overlay.
+        </p>
+      </section>
+
+      <section class="map-wrap" aria-label="Street circuit map">
+        <div id="map"></div>
+        <div class="map-legend" aria-hidden="true">
+          <span><i class="legend-sector-one"></i> Sector 1</span>
+          <span><i class="legend-sector-two"></i> Sector 2</span>
+          <span><i class="legend-sector-three"></i> Sector 3</span>
+          <span><i class="legend-pit"></i> Pit lane</span>
+        </div>
+      </section>
+    </main>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="assets/app.js?v=12"></script>
+  </body>
+</html>
